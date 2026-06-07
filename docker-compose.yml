@@ -1,0 +1,31 @@
+# Levanta una base de datos PostgreSQL con la extensión PostGIS ya incluida.
+# La imagen oficial "postgis/postgis" trae PostgreSQL + PostGIS compilado,
+# por lo que no tenemos que instalar nada manualmente.
+#
+# Uso:
+#   docker compose up -d      -> levanta la BD en segundo plano
+#   docker compose down       -> la apaga (conserva el volumen de datos)
+#   docker compose down -v    -> la apaga y BORRA los datos
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: eleve-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: eleve
+      POSTGRES_USER: eleve
+      POSTGRES_PASSWORD: eleve_secret
+    ports:
+      # host:contenedor -> nos conectamos desde la app en localhost:5432
+      - "5432:5432"
+    volumes:
+      - eleve_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # Permite que otros servicios esperen a que la BD esté lista
+      test: ["CMD-SHELL", "pg_isready -U eleve -d eleve"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  eleve_pgdata:
