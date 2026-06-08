@@ -2,11 +2,18 @@ spring:
   application:
     name: eleve-inmobiliaria
 
+  config:
+    # Importa el .env de la raíz del proyecto como si fuera un archivo de
+    # properties (KEY=VALUE). "optional:" evita error si el archivo no existe
+    # (útil en CI/CD donde las variables llegan por otro mecanismo).
+    import: "optional:file:.env[.properties]"
+
   datasource:
-    # Coincide con las credenciales del docker-compose.yml
-    url: jdbc:postgresql://localhost:5432/eleve
-    username: eleve
-    password: eleve_secret
+    # Toma los valores del entorno. Si no están definidos, usa los defaults
+    # del .env local. Sintaxis: ${VARIABLE:valor_por_defecto}
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:eleve}
+    username: ${DB_USER:eleve}
+    password: ${DB_PASSWORD:eleve_secret}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -32,4 +39,4 @@ springdoc:
     path: /swagger-ui.html
 
 server:
-  port: 8080
+  port: ${APP_PORT:8080}

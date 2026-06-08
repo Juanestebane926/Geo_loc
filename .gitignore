@@ -32,3 +32,6 @@ build/
 ### Logs y SO ###
 *.log
 .DS_Store
+
+### Variables de entorno (nunca al repo) ###
+.env

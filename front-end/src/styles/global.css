@@ -535,3 +535,121 @@ section { position: relative; }
   .hero-badge { left: 12px; bottom: 12px; }
   .story-sig { right: 12px; }
 }
+
+/* ============================================================
+   MapExplorer — sección del mapa geoespacial
+   ============================================================ */
+.map-section-wrap {
+  height: 520px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 2.5rem;
+  box-shadow: 0 8px 40px -12px rgba(74, 74, 74, .18);
+  border: 1px solid var(--perla-line);
+}
+
+.map-section-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* ============================================================
+   AddPropertyModal
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 28, 26, .55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+}
+
+.modal-box {
+  background: var(--luz);
+  border-radius: 20px;
+  padding: 36px 32px 32px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 92vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 24px 64px -16px rgba(30, 28, 26, .35);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--grafito-soft);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background .2s;
+}
+.modal-close:hover { background: var(--perla); }
+
+.modal-title {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  margin: 0 0 8px;
+}
+
+.modal-hint {
+  font-size: 13px;
+  color: var(--grafito-soft);
+  margin-bottom: 14px;
+  min-height: 20px;
+}
+
+.modal-map-wrap {
+  height: 280px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--perla-line);
+  margin-bottom: 20px;
+  cursor: crosshair;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-form input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--perla-line);
+  border-radius: 10px;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--grafito);
+  background: var(--perla);
+  transition: border-color .2s, background .2s;
+  outline: none;
+}
+.modal-form input:focus {
+  border-color: var(--dorado-rich);
+  background: var(--luz);
+}
+
+.modal-error {
+  font-size: 13px;
+  color: #c0392b;
+  margin: 0;
+}
+
+.modal-form .btn {
+  margin-top: 4px;
+  width: 100%;
+  justify-content: center;
+}

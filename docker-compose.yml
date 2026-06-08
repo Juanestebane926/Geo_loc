@@ -12,12 +12,12 @@ services:
     container_name: eleve-postgis
     restart: unless-stopped
     environment:
-      POSTGRES_DB: eleve
-      POSTGRES_USER: eleve
-      POSTGRES_PASSWORD: eleve_secret
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
-      # host:contenedor -> nos conectamos desde la app en localhost:5432
-      - "5432:5432"
+      # Docker Compose lee automáticamente el archivo .env de la raíz del proyecto
+      - "${DB_PORT}:5432"
     volumes:
       - eleve_pgdata:/var/lib/postgresql/data
     healthcheck:
