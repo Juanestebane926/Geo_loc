@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { Brand } from './Brand'
 
 const LINKS = [
-  { href: '#filosofia', label: 'Filosofía' },
+  { href: '#mapa', label: 'Explorar' },
+  { href: '#propiedades', label: 'Predios' },
   { href: '#proceso', label: 'Proceso' },
-  { href: '#propiedades', label: 'Espacios' },
   { href: '#nosotras', label: 'Nosotras' },
 ]
 

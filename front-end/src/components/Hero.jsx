@@ -27,12 +27,12 @@ export function Hero() {
           <div ref={copyRef} className="hero-copy">
             <span className={`kicker ${revealClass(copyRevealed)}`}>Acompañamiento inmobiliario consciente</span>
             <h1 className={revealClass(copyRevealed, 'd1')}>Donde la luz<br />guía tu <em className="gold-text">hogar.</em></h1>
-            <p className={`lead ${revealClass(copyRevealed, 'd2')}`}>Acompañamos procesos inmobiliarios desde la luz, la calma y la claridad. Creemos en decisiones conscientes y en hogares que elevan la vida.</p>
+            <p className={`lead ${revealClass(copyRevealed, 'd2')}`}>Acompañamos la búsqueda de fincas, lotes y casas campestres desde la luz y la calma. Sin direcciones imposibles: encuentra cada predio rural por su ubicación exacta en el mapa.</p>
             <div className={`hero-actions ${revealClass(copyRevealed, 'd3')}`}>
-              <a className="btn btn-gold" href="#comenzar">Comienza tu proceso con calma
+              <a className="btn btn-gold" href="#mapa">Explorar predios en el mapa
                 <ArrowIcon />
               </a>
-              <a className="link-soft" href="#propiedades">Explorar espacios
+              <a className="link-soft" href="#comenzar">Comenzar mi proceso
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h9M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </a>
             </div>
@@ -41,7 +41,7 @@ export function Hero() {
           <div ref={visRef} className={`hero-vis ${revealClass(visRevealed, 'd2')}`}>
             <div className="portal">
               <div className="portal-ring"></div>
-              <div className="ph"><span>Foto · Hogar bañado en luz natural<br />vertical · cálido · sereno</span></div>
+              <div className="ph"><span>Foto · Finca bañada en luz natural<br />campo · cálido · sereno</span></div>
             </div>
             <div className="hero-badge">
               <span className="dot">

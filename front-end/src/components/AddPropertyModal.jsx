@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet'
+import { DEFAULT_CENTER, DEFAULT_ZOOM, TILE_URL, TILE_ATTRIBUTION } from '../lib/map'
 
 /**
  * Componente interno: escucha clicks en el mapa y llama onPick con (lat, lon).
@@ -27,7 +28,7 @@ export function AddPropertyModal({ onClose, onSaved }) {
   async function handleSubmit(e) {
     e.preventDefault()
     if (!coords) {
-      setError('Primero hacé click en el mapa para marcar la ubicación del predio.')
+      setError('Primero haz clic en el mapa para marcar la ubicación del predio.')
       return
     }
     setSaving(true)
@@ -51,7 +52,7 @@ export function AddPropertyModal({ onClose, onSaved }) {
       }
       onSaved()
     } catch (err) {
-      setError(err.message || 'Error al guardar. Verificá que el backend esté corriendo.')
+      setError(err.message || 'Error al guardar. Verifica que el backend esté corriendo.')
       setSaving(false)
     }
   }
@@ -65,19 +66,16 @@ export function AddPropertyModal({ onClose, onSaved }) {
         <p className="modal-hint">
           {coords
             ? `📍 ${coords.lat.toFixed(5)}°, ${coords.lon.toFixed(5)}° — ubicación marcada.`
-            : 'Paso 1: hacé click en el mapa para marcar la ubicación exacta del predio.'}
+            : 'Paso 1: haz clic en el mapa para marcar la ubicación exacta del predio.'}
         </p>
 
         <div className="modal-map-wrap">
           <MapContainer
-            center={[4.638, -75.571]}
-            zoom={9}
+            center={DEFAULT_CENTER}
+            zoom={DEFAULT_ZOOM}
             style={{ height: '100%', width: '100%' }}
           >
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            />
+            <TileLayer attribution={TILE_ATTRIBUTION} url={TILE_URL} />
             <LocationPicker onPick={(lat, lon) => setCoords({ lat, lon })} />
             {coords && <Marker position={[coords.lat, coords.lon]} />}
           </MapContainer>

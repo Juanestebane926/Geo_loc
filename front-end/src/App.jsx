@@ -19,11 +19,11 @@ function App() {
     <>
       <Nav scrolled={scrolled} />
       <Hero />
+      <MapExplorer />
+      <Properties />
       <Philosophy />
       <Values />
       <Process />
-      <Properties />
-      <MapExplorer />
       <About />
       <Testimonial />
       <Onboarding />
